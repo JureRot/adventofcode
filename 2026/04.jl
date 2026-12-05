@@ -37,14 +37,11 @@ function part_1(lines)
     pattern_lengths = 0
 
     for line in lines
-        #println(line)
         barcode = collect(line)
-        #replace!(barcode, '?' => ' ')
 
         for i in 1:length(barcode)
             mask = find_mask_if_possible(barcode, i)
             if (!isnothing(mask))
-                #println(length(mask), " ", mask)
                 pattern_lengths += length(mask)
                 break
             end
